@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <!-- https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'">
+  <link rel="stylesheet" href="./bootstrap_5.2.0/bootstrap.min.css">
+  <link rel="stylesheet" href="./node_modules/@material-design-icons/font/index.css">
+  <link href='./fonts/fonts.css' rel='stylesheet'>
+  <link href="./css/styles.css" rel="stylesheet">
+  <title>Gestion Des Outils</title>
+  <style type="text/css">
+    article h2 {
+      margin-top: 30px;
+    }
+    article form {
+      margin-top: 30px;
+    }
+    article input:not(input[type=checkbox]), article button{
+      height: 48px;
+    }
+    td, th {
+      white-space: nowrap;
+    }
+    .modal-dialog {
+      max-width: 650px;
+    }
+    article .modal-body tbody > tr input {
+      width: 18px;
+      height: 18px;
+    }
+    .btn-close {
+      width: 2em;
+      height: 2em;
+    }
+    .modal-dialog .modal-body {
+      overflow: auto;
+    }
+    /*article > div button.btn*/
+    article > div button.btn {
+      width: 100%;
+    }
+    .filter-form .btn {
+      width: 22.66666667%;
+    }
+    article #table2 tbody > tr input {
+      width: 45px/*100%*/;
+      height: 25px;
+    }
+    aside ul li:nth-child(1) {
+      background-color: #f7c800
+    }
+    /* concernant l'ajout du bénéfice total de la journée */
+    .navbar-collapse > div{
+      width: 100%;
+    }
+    .day-price {
+      margin-top: 11px;
+      color: black;
+      font-family: /*Poppins, */"century gothic";
+      font-weight: 600;
+      font-size: 19px;
+      border: 1px solid lightgrey;
+      position: relative;
+      top: -6px;
+    }
+    .day-price :nth-child(2) {
+      margin-left: 20px;
+      display: inline-block;
+      margin-top: 6px;
+      color: green;
+    }
+    article > div button.btn-valid {
+      width: 140px;
+      margin-top: -12px;
+    }
+
+    /*styles for the filter brother*/
+    form.filter-form div {
+      border: 1px solid;
+      /*width: 70%;*/
+    }
+    .btn-search {
+      height: 60px;
+    }
+    article form.filter-form input {
+      display: inline-block !important;
+      width: 92% !important;
+    }
+    article form.filter-form div {
+      position: relative;
+    }
+    article form.filter-form div span {
+      position: absolute;
+      top: 16px;
+      cursor: pointer;
+    }
+    article section select {
+      height: 60px;
+    }
+
+    .modal-header {
+      justify-content: flex-start !important;
+    }
+    .filter-close {
+      margin-left: 60px !important;
+      margin-bottom: 25px !important;
+    }
+
+  </style>
+</head>
+<body class="index-main">
+  <!-- the header -->
+  <header>
+    <nav class="navbar navbar-expand-sm bg-white">
+      <div class="container-fluid row">
+        <a class="navbar-brand col-4" href="#"><img width="80px" src="pic.jpg"><!-- Navbar --></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse col-4" id="navbarNavDropdown">
+         <div class="row">
+           <ul class="navbar-nav col-3">
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="#">
+                <span class="material-icons-outlined" id="col">notifications</span>
+              </a>
+            </li>
+           </ul>
+          <!--  ajouté récement -->
+          <!-- <div class="col day-price">
+            <span>Total bénéfices de la journée : </span>
+            <span style="">00 DA</span>
+          </div> -->
+         </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <!-- right side div container -->
+  <div class="row content-container">
+    <!-- the aside -->
+    <aside class="col-4">
+      <ul class="nav flex-column">
+        <li class="nav-item row">
+          <span class="material-icons-outlined col-3" id="co">edit</span>
+          <a class="nav-link active col" id="co" aria-current="page" href="#">nouvel ordre</a>
+        </li>
+        <li class="nav-item row">
+          <span class="material-icons-outlined col-3" id="co">feed</span>
+          <a class="nav-link col" id="co" href="./html/ordersPage.html">liste des ordres</a>
+        </li>
+        <li class="nav-item row">
+          <span class="material-icons-outlined col-3" id="co">add</span>
+          <a class="nav-link col" id="co" href="./html/addProducts.html">ajouter un produit</a>
+        </li>
+        <li class="nav-item row">
+          <span class="material-icons-outlined">view_list</span>
+          <a class="nav-link col" id="co" href="./html/ListOfProducts.html">liste des produits</a>
+        </li>
+        <li class="nav-item row">
+          <span class="material-icons-outlined col-3" id="co">sell</span>
+          <a class="nav-link col" id="co" href="./html/credit.html">credit</a>
+        </li>
+      </ul>
+    </aside>
+    <article class="col">
+      <h2>Creer un nouvel Ordre</h2>
+      <form>
+        <div class="row g-3 mb-2">
+          <div class="col-6">
+            <input type="text" class="form-control vehicule" placeholder="Nom de la Voiture" aria-label="nom de voiture">
+          </div>
+          <div class="col-6">
+            <input type="text" class="form-control teleph" placeholder="N° de téléphone" aria-label="nom de voiture">
+          </div>
+        </div>
+        <div class="row g-3 mb-3">
+          <div class="col">
+            <input type="text" class="form-control oeuv" placeholder="L'oeuvre" aria-label="main d'oeuvre">
+          </div>
+          <div class="col">
+            <input type="text" class="form-control mont-oeuv" placeholder="Montant" aria-label="main d'oeuvre">
+          </div>
+        </div>
+      </form>
+
+      <!-- Button trigger modal -->
+      <div class="row g-3 mb-2">
+        <div class="col">
+          <button type="button" class="btn btn-data btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#table1">
+            ajouter des produits
+          </button>
+        </div>
+        <div class="col">
+          <button type="button" class="btn btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#table2">
+            <div class="row">
+              <span class="col-2 offset-4 material-icons-outlined" id="col">shopping_cart_checkout</span>
+              <span class="col-1 badge text-bg-danger">0</span>
+            </div>
+          </button>
+        </div>
+
+        <div class="col-12" style="margin-top: 15px">
+         <div class="row g-3" style="padding-top: px">
+          <div class="form-check col-12" style="padding-left: 10px">
+            <!-- class="form-check-input" type="checkbox" -->
+            <input type="checkbox" id="flexCheckChecked" style="width: 20px; height: 20px; position: relative; top: 3px">
+            <label class="form-check-label" for="flexCheckChecked">
+              Credit
+            </label>
+          </div>
+          <div class="col-6">
+            <input type="text" disabled class="form-control mb-3 name" placeholder="Nom" aria-label="Nom">
+            <input type="text" disabled class="form-control mb-3 phone-number total-mont" placeholder="Montant total" aria-label="Numero de téléphone">
+          </div>
+          <div class="col-12">
+            <div class="row">
+             <div class="col-12">
+               <table class="table prices-table">
+                <thead>
+                  <tr>
+                    <td scope="col">prix total des produits</td>
+                    <th scope="col" class="prds">--</th>
+                  </tr>
+                </thead>
+
+                <thead>
+                  <tr>
+                    <td scope="col">total bénéfices des produits</td>
+                    <th scope="col" class="benef-prds">--</th>
+                  </tr>
+                </thead>
+
+                <thead>
+                  <tr>
+                    <td scope="col">prix total (main d'oeuvre + produits)</td>
+                    <th scope="col" class="eouv-prds">--</th>
+                  </tr>
+                </thead>
+
+                <thead>
+                  <tr>
+                    <td scope="col">total bénéfices (main d'oeuvre + produits)</td>
+                    <th scope="col" class="benef-eouv-prds" style="color: RGB(220,53,69)">--</th>
+                  </tr>
+                </thead>
+                
+               </table>
+             </div>
+            </div>
+          </div>
+          <div class="col-12">
+            <div class="row">
+              <button type="button" class="btn btn-outline-secondary btn-valid offset-9 col-3"> Valider </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal -->
+    <!-- cont-tables -->
+    <div class="modal fade modal-lg cont-tables" id="table1" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header row">
+           <div class="col-10">
+            <form class="row gap-3 filter-form">
+                <section class="col-3">
+                  <!-- <label for="formGroupExampleInput" class="form-label">volume</label> -->
+                  <select class="form-select form-select-lg mb-3 filter-tables" aria-label=".form-select-lg example" id="formGroupExampleInput">
+                    <option value="-1">Tous</option>
+                    <option value="0">Huile</option>
+                    <option value="1">Glaciol</option>
+                    <option value="2">Additif</option>
+                    <option value="3">Filtre</option>
+                    <option value="4">Plaquette de freins</option>
+                    <option value="5">Eau destillé</option>
+                  </select>
+                </section>
+                <!-- <div class="form-floating mb-3 col-5">
+                  <input type="text" class="form-control-plaintext search-inp" id="floatingInput" placeholder="name@example.com">
+                   <label for="floatingInput">le volume a ajouter</label>
+                   <span class="material-icons-outlined cls" id="co">close</span>
+                </div>
+                <button type="button" class="btn btn-primary col-4 btn-search">rechercher</button> -->
+             </form>
+            </div>
+
+            <button type="button" class="btn-close filter-close col-2" data-bs-dismiss="modal" aria-label="Close">
+              <span class="material-icons-outlined" id="co">close</span>
+            </button>
+          </div>
+          <div class="modal-body">
+
+      <div id='container-table' class="table-responsive">
+        <table class="table" id="table-1">
+          <thead class="table-dark">
+            <tr>
+              <th scope="col" colspan="12">huile</th>
+            </tr>
+          </thead>
+          <thead>
+            <tr>
+              <th scope="col"> </th>
+              <th scope="col">Type</th>
+              <th scope="col">volume</th>
+              <th scope="col">volume d'alert</th>
+              <th scope="col">marque</th>
+              <th scope="col">refference</th>
+              <th scope="col">prix d'achat</th>
+              <th scope="col">prix de vente</th>
+            </tr>
+          </thead>
+        </table>
+      </div>
+      <div id='container-table' class="table-responsive">
+        <table class="table" id="table-2">
+          <thead class="table-dark">
+            <tr>
+              <th scope="col" colspan="12">glaciol</th>
+            </tr>
+          </thead>
+          <thead>
+            <tr>
+              <th scope="col"> </th>
+              <th scope="col">Marque</th>
+              <th scope="col">Couleur</th>
+              <th scope="col">Volume</th>
+              <th scope="col">Quantite</th>
+              <th scope="col">Quantite d'alerte</th>
+              <th scope="col">prix d'achat</th>
+              <th scope="col">prix de vente</th>
+            </tr>
+          </thead>
+        </table>
+      </div>
+      <div id='container-table' class="table-responsive">
+        <table class="table" id="table-3">
+          <thead class="table-dark">
+            <tr>
+              <th scope="col" colspan="12">additif</th>
+            </tr>
+          </thead>
+          <thead>
+            <tr>
+              <th scope="col"> </th>
+              <th scope="col">Type</th>
+              <th scope="col">Marque</th>
+              <th scope="col">Quantite</th>
+              <th scope="col">Quantite d'alerte</th>
+              <th scope="col">Prix d'achat</th>
+              <th scope="col">Prix de vente</th>
+            </tr>
+          </thead>
+        </table>
+      </div>
+      <div id='container-table' class="table-responsive">
+        <table class="table" id="table-4">
+          <thead class="table-dark">
+            <tr>
+              <th scope="col" colspan="12">Filtre</th>
+            </tr>
+          </thead>
+          <thead>
+            <tr>
+              <th scope="col"> </th>
+              <th scope="col">Categorie</th>
+              <th scope="col">Nom de voiture</th>
+              <th scope="col">Marque</th>
+              <th scope="col">Refference</th>
+              <th scope="col">Quantite</th>
+              <th scope="col">Quantite d'alerte</th>
+              <th scope="col">prix d'achat</th>
+              <th scope="col">prix de vente</th>
+            </tr>
+          </thead>
+        </table>
+      </div>
+      <div id='container-table' class="table-responsive">
+        <table class="table" id="table-5">
+          <thead class="table-dark">
+            <tr>
+              <th scope="col" colspan="12">plaquette de frien</th>
+            </tr>
+          </thead>
+          <thead>
+            <tr>
+              <th scope="col"> </th>
+              <th scope="col">Nom de voiture</th>
+              <th scope="col">Marque</th>
+              <th scope="col">Quantite</th>
+              <th scope="col">Quantite d'alerte</th>
+              <th scope="col">prix d'achat</th>
+              <th scope="col">prix de vente</th>
+            </tr>
+          </thead>
+        </table>
+      </div>
+      <div id='container-table' class="table-responsive">
+        <table class="table" id="table-6">
+          <thead class="table-dark">
+            <tr>
+              <th scope="col" colspan="12">eau déstillée</th>
+            </tr>
+          </thead>
+          <thead>
+            <tr>
+              <th scope="col"> </th>
+              <th scope="col">Volume</th>
+              <th scope="col">Quantite</th>
+              <th scope="col">Quantite d'alerte</th>
+              <th scope="col">prix d'achat</th>
+              <th scope="col">prix de vente</th>
+            </tr>
+          </thead>
+        </table>
+      </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            <!-- <button type="button" class="btn btn-primary">Save changes</button> -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal fade modal-lg second-modal" id="table2" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+
+          <div class="modal-header">
+            <h1 class="modal-title fs-5" id="exampleModalLabel">Modal title</h1>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
+              <span class="material-icons-outlined" id="co">close</span>
+            </button>
+          </div>
+
+          <div class="modal-body">
+            <div id='container-table' class="table-responsive">
+              <table class="table" id="table-7">
+                <thead class="table-dark">
+                  <tr>
+                    <th scope="col" colspan="12">Produits achetés</th>
+                  </tr>
+                </thead>
+                <thead>
+                  <tr>
+                    <th scope="col">type</th>
+                    <th scope="col">quantité</th>
+                    <th scope="col">prix</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="modal-footer" style="border-top: none; padding-top: 0px">
+            <table class="table" id="table-1">
+              <thead>
+                <tr>
+                      <!-- we should give it the previous table cells width
+                        to make things equal -->
+                        <th style="width: 177px">total</th>
+                        <th style="width: 283px"></th>
+                        <th class="totalPrice"></th>
+                      </tr>
+                    </thead>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- this is the button of the modul and it should be hidden -->
+          <button type="button" id='trBtn' style="display: none" class="btn btn-data btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#productInfo">
+            ajouter des produits
+          </button>
+          <!-- Modal -->
+          <div class="modal fade modal-lg last-modal" id="productInfo" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+              <div class="modal-content">
+
+                <div class="modal-header" style="border: none">
+                  <!-- <h1 class="modal-title fs-5" id="exampleModalLabel">Modal title</h1> -->
+                  <button type="button" class="btn-close closed" data-bs-dismiss="modal" aria-label="Close">
+                    <span class="material-icons-outlined" id="co">close</span>
+                  </button>
+                </div>
+
+                <div class="modal-body">
+
+                </div>
+
+                <div class="modal-footer text-center mod-pri">
+                  <!-- <div class="row"> -->
+                    <!-- <input type="text" placeholder="modifier le prix" class="col-8">
+                    <button class="btn btn-danger col-3">modifier</button> -->
+                    <!-- </div> -->
+                  </div>
+                </div>
+              </div>
+            </div>
+
+
+
+
+
+
+
+
+
+
+
+          <!-- this is the button of the modul and it should be hidden -->
+          <button type="button" id='showoff' style="display: none" class="btn btn-data btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#showOff">
+            ajouter des produits
+          </button>
+          <!-- Modal -->
+          <div class="modal fade modal-lg last-modal" id="showOff" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+              <div class="modal-content">
+
+                <div class="modal-header" style="border: none">
+                  <!-- <h1 class="modal-title fs-5" id="exampleModalLabel">Modal title</h1> -->
+                  <button type="button" class="btn-close clo" data-bs-dismiss="modal" aria-label="Close">
+                    <span class="material-icons-outlined" id="co">close</span>
+                  </button>
+                </div>
+
+                <div class="modal-body">
+                  <h5 style="margin-left: 180px">le jour existe comme off</h5>
+                </div>
+
+                  <div class="modal-footer">
+                    <button type="button" class="btn btn-primary annuler" style="margin-left: 460px">Annuler</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- so then this is for the -->
+            <form>
+
+            </form>
+
+          </article>
+        </div>
+
+        <script type="text/javascript">
+
+        </script>
+        <!-- bootstrap js files -->
+        <!-- <script src="./bootstrap_5.2.0/bootstrap.bundle.min.js"></script> -->
+        <script src="./bootstrap_5.2.0/bootstrap.min.js"></script>
+
+        <!-- You can also require other files to run in this process -->
+        <script src="./renderer.js"></script>
+        <script src="./js/style.js"></script>
+        <script defer src="./js/order.js"></script>
+      </body>
+      </html>

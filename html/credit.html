@@ -1,0 +1,155 @@
+<html>
+<head>
+	<meta charset="UTF-8">
+	<!-- https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP -->
+	<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'">
+	<link rel="stylesheet" href="./../bootstrap_5.2.0/bootstrap.min.css">
+	<link rel="stylesheet" href="./../node_modules/@material-design-icons/font/index.css">
+	<link href='../fonts/fonts.css' rel='stylesheet'>
+	<link href="./../css/styles.css" rel="stylesheet">
+	<style type="text/css">
+	    aside ul li:nth-child(5) {
+	      background-color: #f7c800
+	    }
+	</style>
+	<title>Gestion Des Outils</title>
+</head>
+<body class="credit">
+
+	<!-- the header -->
+	<header>
+		<nav class="navbar navbar-expand-sm bg-white">
+			<div class="container-fluid row">
+				<a class="navbar-brand col-4" href="#"><img width="80px" src="../pic.jpg"><!-- Navbar --></a>
+				<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+					<span class="navbar-toggler-icon"></span>
+				</button>
+				<div class="collapse navbar-collapse col" id="navbarNavDropdown">
+					<ul class="navbar-nav">
+						<li class="nav-item">
+							<a class="nav-link active" aria-current="page" href="#">
+								<span class="material-icons-outlined" id="col">notifications</span>
+							</a>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</nav>
+	</header>
+	<!-- right side div container -->
+	<div class="row content-container">
+		<!-- the aside -->
+		<aside class="col-4">
+			<ul class="nav flex-column">
+				<li class="nav-item row">
+					<span class="material-icons-outlined col-3" id="co">edit</span>
+					<a class="nav-link active col" id="co" aria-current="page" href="../index.html">nouvel ordre</a>
+				</li>
+				<li class="nav-item row">
+					<span class="material-icons-outlined col-3" id="co">feed</span>
+					<a class="nav-link col" id="co" href="ordersPage.html">liste des ordres</a>
+				</li>
+				<li class="nav-item row">
+					<span class="material-icons-outlined col-3" id="co">add</span>
+					<a class="nav-link col" id="co" href="addProducts.html">ajouter un produit</a>
+				</li>
+				<li class="nav-item row">
+					<span class="material-icons-outlined">view_list</span>
+					<a class="nav-link col" id="co" href="./ListOfProducts.html">liste des produits</a>
+				</li>
+				<li class="nav-item row">
+					<span class="material-icons-outlined col-3" id="co">sell</span>
+					<a class="nav-link col" id="co" href="#">credit</a>
+				</li>
+			</ul>
+		</aside>
+		<article class="col">
+	      <form>
+	        <div class="row g-3 mb-2">
+	          <div class="col-4">
+					<label for="formGroupExampleInput" class="form-label">+ an</label>
+					<select class="form-select form-select-lg prdt an mb-3" aria-label=".form-select-lg example" id="formGroupExampleInput">
+					</select>
+	          </div>
+	          <div class="col-4">
+					<label for="formGroupExampleInput" class="form-label">+ mois</label>
+					<select class="form-select form-select-lg prdt mois mb-3" aria-label=".form-select-lg example" id="formGroupExampleInput">
+					</select>
+	          </div>
+
+	          <div class="col-2">
+					<div for="formGroupExampleInput" class="btn btn-primary search" style='margin-top: 33px; height: 45px; line-height: 2'>recherche</div>
+	          </div>
+	        </div>
+	      <form>
+	      	<hr>
+
+	      	<!-- this modal for products selled in the depts order -->
+	      	<button type="button" class="btn btn-primary hide show-prods" data-bs-toggle="modal" data-bs-target="#exampleModal17">
+              Launch demo modal
+            </button>
+
+            <!-- Modal -->
+            <div class="modal fade" id="exampleModal17" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+              <div class="modal-dialog">
+                <div class="modal-content">
+                  <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel"></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
+                      <span class="material-icons-outlined" id="co">close</span>
+                    </button>
+                  </div>
+                  <div class="modal-body">
+                    
+                  </div>
+                  <div class="modal-footer">
+                    <!-- <button type="button" class="btn btn-primary appliquer-off">Appliquer</button> -->
+                  </div>
+                </div>
+              </div>
+            </div>
+
+
+            <!-- this modal to confirm that the order is payed -->
+
+	      	<button type="button" class="btn btn-primary hide payed" data-bs-toggle="modal" data-bs-target="#exampleModal17KL">
+              Launch demo modal
+            </button>
+
+            <!-- Modal -->
+            <div class="modal fade" id="exampleModal17KL" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+              <div class="modal-dialog">
+                <div class="modal-content">
+                  <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel"></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
+                      <span class="material-icons-outlined" id="coo">close</span>
+                    </button>
+                  </div>
+                  <div class="modal-body">
+                    <h4 style="margin-left: 170px">Confirmer</h4>
+                  </div>
+                  <div class="modal-footer">
+                    <button type="button" class="btn btn-primary annuler">Annuler</button>
+                    <button type="button" class="btn btn-danger ok" style="margin-right: 170px">Ok</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- this is the container of depts -->
+            <div class="container-depts">
+            	
+            </div>
+		</article>
+	</div>
+
+
+	<!-- bootstrap js files -->
+	<!-- <script src="./bootstrap_5.2.0/bootstrap.bundle.min.js"></script> -->
+	<script src="./../bootstrap_5.2.0/bootstrap.min.js"></script>
+
+	<!-- You can also require other files to run in this process -->
+	<script src="./../renderer.js"></script>
+	<script src="./../js/credit.js"></script>
+</body>
+</html>

@@ -1,0 +1,298 @@
+<html>
+<head>
+	<meta charset="UTF-8">
+	<!-- https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP -->
+	<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'">
+	<link rel="stylesheet" href="./../bootstrap_5.2.0/bootstrap.min.css">
+	<link rel="stylesheet" href="./../node_modules/@material-design-icons/font/index.css">
+	<link href='../fonts/fonts.css' rel='stylesheet'>
+	<link href="./../css/styles.css" rel="stylesheet">
+	<style type="text/css">
+		aside ul li:nth-child(3) {
+			background-color: #f7c800
+		}
+	</style>
+	<title>Gestion Des Outils</title>
+</head>
+<body class="add-products">
+
+	<!-- the header -->
+	<header>
+		<nav class="navbar navbar-expand-sm bg-white">
+			<div class="container-fluid row">
+				<a class="navbar-brand col-4" href="#"><img width="80px" src="../pic.jpg"><!-- Navbar --></a>
+				<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+					<span class="navbar-toggler-icon"></span>
+				</button>
+				<div class="collapse navbar-collapse col" id="navbarNavDropdown">
+					<ul class="navbar-nav">
+						<li class="nav-item">
+							<a class="nav-link active" aria-current="page" href="#">
+								<span class="material-icons-outlined" id="col">notifications</span>
+							</a>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</nav>
+	</header>
+	<!-- right side div container -->
+	<div class="row content-container">
+		<!-- the aside -->
+		<aside class="col-4">
+			<ul class="nav flex-column">
+				<li class="nav-item row">
+					<span class="material-icons-outlined col-3" id="co">edit</span>
+					<a class="nav-link active col" id="co" aria-current="page" href="../index.html">nouvel ordre</a>
+				</li>
+				<li class="nav-item row">
+					<span class="material-icons-outlined col-3" id="co">feed</span>
+					<a class="nav-link col" id="co" href="ordersPage.html">liste des ordres</a>
+				</li>
+				<li class="nav-item row">
+					<span class="material-icons-outlined col-3" id="co">add</span>
+					<a class="nav-link col" id="co" href="#">ajouter un produit</a>
+				</li>
+				<li class="nav-item row">
+					<span class="material-icons-outlined">view_list</span>
+					<a class="nav-link col" id="co" href="./ListOfProducts.html">liste des produits</a>
+				</li>
+				<li class="nav-item row">
+					<span class="material-icons-outlined col-3" id="co">sell</span>
+					<a class="nav-link col" id="co" href="credit">credit</a>
+				</li>
+			</ul>
+		</aside>
+		<article class="col">
+			<div id="container-form" class="row">
+				<div class="col-5" style="border-right: 1px solid ">
+					<label for="formGroupExampleInput" class="form-label">+ Produit</label>
+					<select class="form-select form-select-lg prdt mb-3" aria-label=".form-select-lg example" id="formGroupExampleInput">
+						<option value="1">huile</option>
+						<option value="2">glaciol</option>
+						<option value="3">additif</option>
+						<option value="4">filtre</option>
+						<option value="5">plaquette de frein</option>
+						<option value="6">eau destillee</option>
+					</select>
+				</div>
+				<div class="col-5 container-forms">
+					<form class="form-1 show">
+						<div>
+							<label for="formGroupExampleInput" class="form-label">+ type</label>
+							<select class="form-select form-select-lg mb-3" aria-label=".form-select-lg example" id="formGroupExampleInput">
+								<option value="1">moteur</option>
+								<option value="2">boite vitesse</option>
+								<option value="3">ATF</option>
+							</select>
+						</div>
+						<div class="form-floating mb-3">
+							<input type="text" class="form-control-plaintext" id="floatingInput" placeholder="name@example.com">
+							<label for="floatingInput">volume</label>
+						</div>
+						<div class="form-floating mb-3">
+							<input type="text" class="form-control-plaintext" id="floatingInput" placeholder="name@example.com">
+							<label for="floatingInput">volume d'alert</label>
+						</div>
+						<div class="form-floating mb-3">
+							<input type="text" class="form-control-plaintext" id="floatingInput" placeholder="name@example.com">
+							<label for="floatingInput">marque</label>
+						</div>
+						<div class="form-floating mb-3">
+							<input type="text" class="form-control-plaintext" id="floatingInput" placeholder="name@example.com">
+							<label for="floatingInput">refference</label>
+						</div>
+						<div class="form-floating mb-3">
+							<input type="text" class="form-control-plaintext" id="floatingInput" placeholder="name@example.com">
+							<label for="floatingInput">prix d'achat</label>
+						</div>
+						<div class="form-floating mb-3">
+							<input type="text" class="form-control-plaintext" id="floatingInput" placeholder="name@example.com">
+							<label for="floatingInput">prix de vente</label>
+						</div>
+						<button type="submit" id="default" class="btn btn-primary">Enregistrer</button>
+					</form>
+
+					<form class="form-2 hide">
+						<div class="form-floating mb-3">
+							<input type="text" class="form-control-plaintext" id="floatingInput" placeholder="name@example.com">
+							<label for="floatingInput">Marque</label>
+						</div>
+						<div>
+							<label for="formGroupExampleInput" class="form-label">+ Couleur</label>
+							<select class="form-select form-select-lg mb-3" aria-label=".form-select-lg example" id="formGroupExampleInput">
+								<option value="Bleu">Bleu</option>
+								<option value="Rose">Rose</option>
+							</select>
+						</div>
+						<div>
+							<label for="formGroupExampleInput" class="form-label">+ volume</label>
+							<select class="form-select form-select-lg mb-3" aria-label=".form-select-lg example" id="formGroupExampleInput">
+								<option value="1">1L</option>
+								<option value="2">2L</option>
+								<option value="5">5L</option>
+							</select>
+						</div>
+						<div class="form-floating mb-3">
+							<input type="text" class="form-control-plaintext" id="floatingInput" placeholder="name@example.com">
+							<label for="floatingInput">Quantité</label>
+						</div>
+						<div class="form-floating mb-3">
+							<input type="text" class="form-control-plaintext" id="floatingInput" placeholder="name@example.com">
+							<label for="floatingInput">Quantité d'alert</label>
+						</div>
+						<div class="form-floating mb-3">
+							<input type="text" class="form-control-plaintext" id="floatingInput" placeholder="name@example.com">
+							<label for="floatingInput">Prix d'achat</label>
+						</div>
+						<div class="form-floating mb-3">
+							<input type="text" class="form-control-plaintext" id="floatingInput" placeholder="name@example.com">
+							<label for="floatingInput">Prix de vente</label>
+						</div>
+						<button type="submit" id="default" class="btn btn-primary">Enregistrer</button>
+					</form>
+
+					<form class="form-3 hide">
+						<div>
+							<label for="formGroupExampleInput" class="form-label">+ type</label>
+							<select class="form-select form-select-lg mb-3" aria-label=".form-select-lg example" id="formGroupExampleInput">
+								<option value="nettoyant injecteur">nettoyant injecteur</option>
+								<option value="nettoyant previdange">nettoyant previdange</option>
+							</select>
+						</div>
+						<div class="form-floating mb-3">
+							<input type="text" class="form-control-plaintext" id="floatingInput" placeholder="name@example.com">
+							<label for="floatingInput">Marque</label>
+						</div>
+						<div class="form-floating mb-3">
+							<input type="text" class="form-control-plaintext" id="floatingInput" placeholder="name@example.com">
+							<label for="floatingInput">Quantité</label>
+						</div>
+						<div class="form-floating mb-3">
+							<input type="text" class="form-control-plaintext" id="floatingInput" placeholder="name@example.com">
+							<label for="floatingInput">Quantité d'alert</label>
+						</div>
+						<div class="form-floating mb-3">
+							<input type="text" class="form-control-plaintext" id="floatingInput" placeholder="name@example.com">
+							<label for="floatingInput">Prix d'achat</label>
+						</div>
+						<div class="form-floating mb-3">
+							<input type="text" class="form-control-plaintext" id="floatingInput" placeholder="name@example.com">
+							<label for="floatingInput">Prix de vente</label>
+						</div>
+						<button type="submit" id="default" class="btn btn-primary">Enregistrer</button>
+					</form>
+
+					<form class="form-4 hide">
+						<div>
+							<label for="formGroupExampleInput" class="form-label">+ Categorie</label>
+							<select class="form-select form-select-lg mb-3" aria-label=".form-select-lg example" id="formGroupExampleInput">
+								<option value="filtre a l'huile">filtre a l'huile</option>
+								<option value="filtre a air">filtre a air</option>
+								<option value="filtre a gasoil">filtre a gasoil</option>
+								<option value="filtre a essence">filtre a essence</option>
+							</select>
+						</div>
+
+						<div class="form-floating mb-3">
+							<input type="text" class="form-control-plaintext" id="floatingInput" placeholder="name@example.com">
+							<label for="floatingInput">Nom de voiture</label>
+						</div>
+						<div class="form-floating mb-3">
+							<input type="text" class="form-control-plaintext" id="floatingInput" placeholder="name@example.com">
+							<label for="floatingInput">Marque</label>
+						</div>
+						<div class="form-floating mb-3">
+							<input type="text" class="form-control-plaintext" id="floatingInput" placeholder="name@example.com">
+							<label for="floatingInput">Refference</label>
+						</div>
+						<div class="form-floating mb-3">
+							<input type="text" class="form-control-plaintext" id="floatingInput" placeholder="name@example.com">
+							<label for="floatingInput">Quantite</label>
+						</div>
+						<div class="form-floating mb-3">
+							<input type="text" class="form-control-plaintext" id="floatingInput" placeholder="name@example.com">
+							<label for="floatingInput">Quantite d'alerte</label>
+						</div>
+
+						<div class="form-floating mb-3">
+							<input type="text" class="form-control-plaintext" id="floatingInput" placeholder="name@example.com">
+							<label for="floatingInput">Prix d'achat</label>
+						</div>
+						<div class="form-floating mb-3">
+							<input type="text" class="form-control-plaintext" id="floatingInput" placeholder="name@example.com">
+							<label for="floatingInput">Prix de vente</label>
+						</div>
+						<button type="submit" id="default" class="btn btn-primary">Enregistrer</button>
+					</form>
+
+					<form class="form-5 hide">
+						<div class="form-floating mb-3">
+							<input type="text" class="form-control-plaintext" id="floatingInput" placeholder="name@example.com">
+							<label for="floatingInput">Nom de voiture</label>
+						</div>
+						<div class="form-floating mb-3">
+							<input type="text" class="form-control-plaintext" id="floatingInput" placeholder="name@example.com">
+							<label for="floatingInput">Marque</label>
+						</div>
+						<div class="form-floating mb-3">
+							<input type="text" class="form-control-plaintext" id="floatingInput" placeholder="name@example.com">
+							<label for="floatingInput">quantite</label>
+						</div>
+						<div class="form-floating mb-3">
+							<input type="text" class="form-control-plaintext" id="floatingInput" placeholder="name@example.com">
+							<label for="floatingInput">quantite d'alerte</label>
+						</div>
+
+						<div class="form-floating mb-3">
+							<input type="text" class="form-control-plaintext" id="floatingInput" placeholder="name@example.com">
+							<label for="floatingInput">prix d'achat</label>
+						</div>
+						<div class="form-floating mb-3">
+							<input type="text" class="form-control-plaintext" id="floatingInput" placeholder="name@example.com">
+							<label for="floatingInput">prix de vente</label>
+						</div>
+						<button type="submit" id="default" class="btn btn-primary">Enregistrer</button>
+					</form>
+
+					<form class="form-6 hide">
+						<div>
+							<label for="formGroupExampleInput" class="form-label">+ volume</label>
+							<select class="form-select form-select-lg mb-3" aria-label=".form-select-lg example" id="formGroupExampleInput">
+								<option value="1">1L</option>
+								<option value="5">5L</option>
+							</select>
+						</div>
+						<div class="form-floating mb-3">
+							<input type="text" class="form-control-plaintext" id="floatingInput" placeholder="name@example.com">
+							<label for="floatingInput">quantite</label>
+						</div>
+						<div class="form-floating mb-3">
+							<input type="text" class="form-control-plaintext" id="floatingInput" placeholder="name@example.com">
+							<label for="floatingInput">quantite d'alerte</label>
+						</div>
+						<div class="form-floating mb-3">
+							<input type="text" class="form-control-plaintext" id="floatingInput" placeholder="name@example.com">
+							<label for="floatingInput">prix d'achat</label>
+						</div>
+						<div class="form-floating mb-3">
+							<input type="text" class="form-control-plaintext" id="floatingInput" placeholder="name@example.com">
+							<label for="floatingInput">prix de vente</label>
+						</div>
+						<button type="submit" id="default" class="btn btn-primary">Enregistrer</button>
+					</form>
+				</div>
+			</div>
+		</article>
+	</div>
+
+
+	<!-- bootstrap js files -->
+	<!-- <script src="./bootstrap_5.2.0/bootstrap.bundle.min.js"></script> -->
+	<script src="./../bootstrap_5.2.0/bootstrap.min.js"></script>
+
+	<!-- You can also require other files to run in this process -->
+	<script src="./../renderer.js"></script>
+	<script src="./../js/addProducts.js"></script>
+</body>
+</html>

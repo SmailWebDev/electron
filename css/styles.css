@@ -1,0 +1,212 @@
+/* styles.css */
+
+/*the start of the main page (index.html)*/
+
+/*installing the font from google fonts via npm using get-google-fonts package is extremly powerfull*/
+body {
+	color: black;/* black */
+	user-select: none;/* realy usefull for electron */
+	margin: 0px 0px 0px 0px !important;
+	font-family: Poppins, "century gothic";
+	/*font-weight: 500px;*/
+}
+
+body div.content-container {
+	margin-bottom: 10px;
+}
+bg-white {
+  background-color: white
+}
+body > div.row {
+	margin-left: 0px;
+	margin-right: 0px;
+}
+
+body header {
+  background-color: black;
+  color: white;
+}
+
+header nav ul span {
+	font-size: 32px !important;
+}
+
+header nav ul :nth-child(2) {
+	padding-left: 60px;
+}
+nav li a {
+	transition: .3s linear;
+	border-radius: 50px;
+}
+header nav #navbarNavDropdown {
+	width: 31%;
+}
+body div aside.col-4 {
+	background-color: white;
+	/*padding-top: 40px;*/
+	border-right: 1px solid black;
+}
+
+body > div aside.col-4 {
+	width: 28.8%;
+}
+
+aside ul {
+	margin-top: 40px;
+}
+aside ul li {
+	margin-bottom: 2px;
+	padding: 20px;
+	border-radius: 50px
+}
+aside ul li a {
+	height: 35px;
+}
+
+#co {
+	color: black;
+}
+
+nav ul li a,nav li a,aside ul li,#col {
+	transition: .2s linear;
+}
+
+aside ul li:hover,nav li a:hover {
+	background-color: #d60000;
+}
+
+aside ul li:hover {
+	transform: scale(1.03);
+}
+
+aside ul li:hover #co,nav ul li a:hover #col {
+  /*color: #f5cc21;*/
+}
+
+
+aside ul li span {
+	padding: 0px !important;
+	font-size: 32px !important;
+	width: 16% !important;
+}
+aside ul li a {
+	font-size: 20px !important;
+}
+aside li a {
+	display: inline-block !important;
+	padding: 0px !important;
+}
+
+body article {
+  padding-left: 10px;
+}
+
+body > div.row {
+	padding-top: 10px;
+}
+body > div.row>* {
+	padding-right: 20px;
+	padding-left: 20px;
+}
+
+article .second-modal .modal-body {
+  padding-bottom: 0px;
+}
+
+article .second-modal .modal-body table {
+  margin-bottom: 0px;
+}
+
+article .second-modal .modal-body table tbody td:nth-child(1){
+  width: 177px;
+}
+
+article .second-modal .modal-body table tbody td:nth-child(2){
+  width: 283px;
+}
+
+article .second-modal .modal-footer{
+  justify-content: flex-start;
+  padding-top: 0px;
+}
+
+article .last-modal .modal-footer {
+  justify-content: flex-start;
+}
+article .last-modal .modal-footer input {
+	text-align: center;
+	margin-left: 10px;
+}
+
+article .last-modal .modal-footer button {
+  width: auto;
+  text-align: center;
+  margin-left: 50px;
+}
+
+form.show input,form.show select,form.show button{
+  border: 1px solid grey;
+  border-radius: 5px;
+  height: 57px !important;
+}
+
+article .prices-table {
+  border: 1px solid grey;
+}
+
+article .prices-table tr {
+  height: 48px;
+}
+
+.accordion-item h2 {
+  border-top: 1px solid grey;
+  border-left: 1px solid grey;
+  border-right: 1px solid grey;
+  margin-bottom: 8px;
+  color: black;
+}
+.accordion-button:not(.collapsed) {
+	color: black;
+	background-color: white;
+}
+
+.accordion-item {
+  border: 0px;
+}
+
+/*end of main page (index.html) page*/
+
+/*orders page*/
+
+.add-off {
+  position: fixed;
+  height: 50px;
+  display: inline-block;
+  width: 180px;
+  bottom: 50px;
+  right: 50px;
+  background-color: #de7760;
+  line-height: 3;
+  border-radius: 50px;
+  z-index: 99;
+  cursor: pointer;
+}
+
+/*styling add products section*/
+
+
+
+/* Add styles here to customize the appearance of your app */
+
+.hide {
+	display: none;
+}
+.show {
+	display: block;
+}
+
+/*changing bootstrap default set :*/
+
+.btn-primary {
+	background-color: #2264cc;
+}
